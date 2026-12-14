@@ -1,3 +1,4 @@
+
 class Solution {
 
     public int countPyramids(int[][] grid) {
@@ -5,55 +6,68 @@ class Solution {
         int m = grid.length;
         int n = grid[0].length;
 
+        int[][] dp = new int[m][n];
+
         int count = 0;
+
+        // Normal pyramids: bottom to top
+
+        for (int r = m - 1; r >= 0; r--) {
+
+            for (int c = 0; c < n; c++) {
+
+                if (grid[r][c] == 0) {
+                    dp[r][c] = 0;
+                    continue;
+                }
+
+                dp[r][c] = 1;
+
+                if (r + 1 < m &&
+                    c - 1 >= 0 &&
+                    c + 1 < n) {
+
+                    dp[r][c] = 1 + Math.min(
+                        dp[r + 1][c - 1],
+                        Math.min(
+                            dp[r + 1][c],
+                            dp[r + 1][c + 1]
+                        )
+                    );
+                }
+
+                count += dp[r][c] - 1;
+            }
+        }
+
+        // Inverse pyramids: top to bottom
 
         for (int r = 0; r < m; r++) {
 
             for (int c = 0; c < n; c++) {
 
-                if (grid[r][c] == 1) {
-
-                    count += expand(grid, r, c, 1);
-
-                    count += expand(grid, r, c, -1);
+                if (grid[r][c] == 0) {
+                    dp[r][c] = 0;
+                    continue;
                 }
-            }
-        }
 
-        return count;
-    }
+                dp[r][c] = 1;
 
-    private int expand(int[][] grid,
-                       int r, int c, int dir) {
+                if (r - 1 >= 0 &&
+                    c - 1 >= 0 &&
+                    c + 1 < n) {
 
-        int m = grid.length;
-        int n = grid[0].length;
-
-        int count = 0;
-        int k = 1;
-
-        while (r + dir * k >= 0 &&
-               r + dir * k < m &&
-               c - k >= 0 &&
-               c + k < n) {
-
-            boolean valid = true;
-
-            for (int j = c - k; j <= c + k; j++) {
-
-                if (grid[r + dir * k][j] == 0) {
-
-                    valid = false;
-                    break;
+                    dp[r][c] = 1 + Math.min(
+                        dp[r - 1][c - 1],
+                        Math.min(
+                            dp[r - 1][c],
+                            dp[r - 1][c + 1]
+                        )
+                    );
                 }
-            }
 
-            if (!valid) {
-                break;
+                count += dp[r][c] - 1;
             }
-
-            count++;
-            k++;
         }
 
         return count;

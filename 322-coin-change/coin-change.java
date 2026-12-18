@@ -4,7 +4,7 @@ class Solution {
     public int coinChange(int[] coins, int amount) {
         int[] dp = new int[amount + 1];
         
-        Arrays.fill(dp, amount + 1);
+        Arrays.fill(dp, (int)1e9);
         
         dp[0] = 0;
         
@@ -16,6 +16,6 @@ class Solution {
             }
         }
         
-        return dp[amount] > amount ? -1 : dp[amount];
+        return dp[amount] <(int)1e9 ? dp[amount]:-1;
     }
 }
